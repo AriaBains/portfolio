@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aryan Bains - Web Developer</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <span class="nav-logo"><span>./</span>AryanBains</span>
+      <ul class="nav-links">
+        <li><button id="themeBtn">Theme</button></li>
+        <li><a href="index.html#projects">projects</a></li>
+        <li><a href="contact.html">contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <div class="site-wrap">
+
+      <section class="hero fade-up">
+        <p class="hero-label">Web Developer<br>UI / UX Designer</p>
+        <h1 class="hero-name">Aryan Bains<br><em>builds for the long run.</em></h1>
+        <p class="hero-bio">
+          Backend-focused developer interested in architecture - how systems are structured, 
+          how decisions compound over time, and what it takes to keep a codebase reasonable 
+          at scale. Currently building toward freelance clients and junior roles.
+        </p>
+        <div class="hero-links">
+          <a href="https://github.com/AriaBains" target="_blank" rel="noopener">github &nearr;</a>
+          <a href="contact.html">get in touch  &nearr;</a>
+        </div>
+      </section>
+
+      <section id="projects">
+        <p class="section-label fade-up fade-up-1">Selected work</p>
+        <div class="projects-grid" id="projects-grid">
+          <!-- injected by js -->
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span class="footer-copy">&copy; <span id="currentYear"></span> Aryan Bains</span>
+      <span class="footer-about">web developer<br>ui / ux designer</span>
+    </div>
+  </footer>
+
+  <script src="js/index.js"></script>
+  <script src="js/projects.js"></script>
+  <script>
+    const grid = document.getElementById('projects-grid');
+
+    PROJECTS.forEach((project, index) => {
+      const projectContainer = document.createElement('a');
+      projectContainer.href = `project.html?id=${project.id}`;
+      projectContainer.className = `project-card fade-up fade-up-${Math.min(index + 2, 4)}`;
+
+      projectContainer.innerHTML = `
+        <div class="card-top">
+          <span class="card-title">${project.title}</span>
+          <span class="card-type">${project.type}</span>
+        </div>
+        <p class="card-desc">${project.shortDesc}</p>
+        <div class="card-tags">
+          ${project.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+        </div>
+      `;
+
+      grid.appendChild(projectContainer);
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project - Aryan Bains</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html"><span class="nav-logo"><span>./</span>AryanBains</span></a>
+      <ul class="nav-links">
+        <li><button id="themeBtn">Theme</button></li>
+        <li><a href="index.html#projects">projects</a></li>
+        <li><a href="contact.html">contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <div class="site-wrap">
+      <div class="project-detail" id="project-content">
+        <!-- injected by js -->
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span class="footer-copy">&copy; <span id="currentYear"></span> Aryan Bains</span>
+      <span class="footer-about">web developer<br>ui / ux designer</span>
+    </div>
+  </footer>
+
+  <script src="js/index.js"></script>
+  <script src="js/projects.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get('id');
+    const project = PROJECTS.find(p => p.id === id);
+    const container = document.getElementById('project-content');
+
+    if (!id) {
+      const redirectURL = new URL(window.location);
+      redirectURL.search = '';
+      redirectURL.searchParams.append('id', PROJECTS[1].id);
+      
+      window.location = redirectURL.href;
+    }
+    
+    if (!project) {
+      container.innerHTML = `
+        <div class="not-found">
+          <p class="not-found-code">404</p>
+          <p class="not-found-msg">Project not found.</p>
+          <a href="index.html">&larr; back to work</a>
+        </div>
+      `;
+    } else {
+      document.title = `${project.title} - Aryan Bains`;
+
+      const sectionsHTML = project.sections.map(section => `
+        <div class="fade-up">
+          <p class="detail-section-heading">${section.heading}</p>
+          <p class="detail-section-body">${section.body}</p>
+        </div>
+      `).join('');
+
+      container.innerHTML = `
+        <a class="detail-back fade-up" href="index.html">all work</a>
+
+        <div class="detail-meta fade-up fade-up-1">
+          <p class="detail-type">${project.type}</p>
+          <h1 class="detail-title">${project.title}</h1>
+          <p class="detail-desc">${project.description}</p>
+          <div class="detail-tags">
+            ${project.tags.map(t => `<span class="tag">${t}</span>`).join('')}
+          </div>
+          <a class="detail-repo detail-btn hidden" target="_blank" rel="noopener">
+            View repository
+          </a>
+          <a class="detail-web detail-btn hidden" target="_blank" rel="noopener"></a>
+        </div>
+
+        <div class="detail-sections fade-up fade-up-2">
+          ${sectionsHTML}
+        </div>
+      `;
+
+      if (project.repo) {
+        container.querySelector('.detail-repo').href = project.repo;
+        container.querySelector('.detail-repo').classList.remove('hidden')
+      }
+      if (project.webLink) {
+        container.querySelector('.detail-web').href = project.webLink;
+        container.querySelector('.detail-web').innerText = project.webName;
+        container.querySelector('.detail-web').classList.remove('hidden')
+      }
+    }
+  </script>
+
+</body>
+</html>
