@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Expense Tracker - Aryan Bains</title>
+	<link rel="stylesheet" href="../css/style.css" />
+</head>
+
+<body>
+
+	<head>
+		<nav>
+			<div class="nav-inner">
+				<a href="../index.html"><span class="nav-logo"><span>./</span>AryanBains</span></a>
+				<ul class="nav-links">
+					<li><button id="themeBtn">Theme</button></li>
+					<li><a href="../projects.html">projects</a></li>
+					<li><a href="../contact.html">contact</a></li>
+				</ul>
+			</div>
+		</nav>
+	</head>
+
+	<main>
+		<div class="site-wrap">
+			<div class="project-detail">
+				<a class="detail-back fade-up" href="../projects.html">all work</a>
+				<div class="detail-meta fade-up fade-up-1">
+					<p class="detail-type">Full Stack / UI/UX Design</p>
+					<h1 class="detail-title">Full Stack Expense Tracker</h1>
+					<p class="detail-desc">A learning project about how Laravel works and to understand the patterns frameworks
+						like React hide behind abstactions.</p>
+					<div class="detail-tags">
+						<span class="tag">Laravel</span>
+						<span class="tag">PHP</span>
+						<span class="tag">Eloquent ORM</span>
+						<span class="tag">Rest API</span>
+						<span class="tag">Vanilla JS</span>
+						<span class="tag">Chart.js</span>
+						<span class="tag">MySQL</span>
+					</div>
+					<a class="detail-repo detail-btn" href="https://github.com/AriaBains/Expense-Tracker" target="_blank"
+						rel="noopener">
+						View repo
+					</a>
+					<a class="detail-web detail-btn hidden" href="" target="_blank" rel="noopener">website</a>
+				</div>
+
+				<div class="detail-sections fade-up fade-up-2">
+					<section class="fade-up">
+						<p class="detail-section-heading">Backend design</p>
+						<p class="detail-section-body">Laravel Policies handle authorization at the model level - each user can only
+							read and write their own records. The API uses separate guards for web and API contexts. Eloquent
+							relationships model users, categories, and transactions with scoped queries to prevent cross-user data
+							leaks.</p>
+					</section>
+					<section class="fade-up">
+						<p class="detail-section-heading">Frontend Architecture</p>
+						<p class="detail-section-body">
+							<span>Designed a custom in-memory cache data-structure for the incoming data for fast rendering, sorting,
+								filtering and searching. Removes the need for re-fetching or re-querying DOM.</span>
+							<span>Also architected headless classes (Transaction, Category) that acts as an API facades and handles
+								all caching and sorting logic internally, hidden behind abstract methods.</span>
+						</p>
+						<a href="https://github.com/AriaBains/Expense-Tracker/blob/main/resources/js/classes.js" target="_blank"
+							class="bordered-btn">Check Classes &nearr;</a>
+					</section>
+					<section class="fade-up">
+						<p class="detail-section-heading">Dynamic Error Handling</p>
+						<p class="detail-section-body">Implemented dynamic error handling in forms, driven by naming conventions
+							between input fields and error elements. Requires no hardcoded input field references and works regardless
+							of form structure.</p>
+					</section>
+					<section class="fade-up">
+						<p class="detail-section-heading">Pub/Sub Event System</p>
+						<p class="detail-section-body">
+							Created a Pub/Sub Event System for each class, to lets users hook to different events without worrying
+							about class internals or tracking data change manually.
+						</p>
+					</section>
+					<section class="fade-up">
+						<p class="detail-section-heading">What I would Improve</p>
+						<p class="detail-section-body">
+							I would mainly focus on improving the frontend classes, separating the engine into two parts - UI layer &
+							Data layer. Then merge those into a common class with API facades.
+							<br>
+							This would make the architecture really maintainable and would allow us to decouple the data layer from
+							the UI layer, so they both can separately.
+						</p>
+					</section>
+				</div>
+			</div>
+		</div>
+	</main>
+
+	<footer>
+		<div class="footer-inner">
+			<span class="footer-copy">&copy; <span id="currentYear"></span> Aryan Bains</span>
+			<span class="footer-about">web developer<br>ui / ux designer</span>
+		</div>
+	</footer>
+
+	<script src="../js/index.js"></script>
+
+</body>
+
+</html>

@@ -1,69 +1,91 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aryan Bains - Web Developer</title>
-  <link rel="stylesheet" href="css/style.css" />
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Aryan Bains - Web Developer</title>
+	<link rel="stylesheet" href="css/style.css" />
 </head>
+
 <body>
 
-  <nav>
-    <div class="nav-inner">
-      <span class="nav-logo"><span>./</span>AryanBains</span>
-      <ul class="nav-links">
-        <li><button id="themeBtn">Theme</button></li>
-        <li><a href="index.html#projects">projects</a></li>
-        <li><a href="contact.html">contact</a></li>
-      </ul>
-    </div>
-  </nav>
+	<head>
+		<nav>
+			<div class="nav-inner">
+				<span class="nav-logo"><span>./</span>AryanBains</span>
+				<ul class="nav-links">
+					<li><button id="themeBtn">Theme</button></li>
+					<li><a href="projects.html">projects</a></li>
+					<li><a href="contact.html">contact</a></li>
+				</ul>
+			</div>
+		</nav>
+	</head>
 
-  <main>
-    <div class="site-wrap">
+	<main>
+		<div class="site-wrap">
 
-      <section class="hero fade-up">
-        <p class="hero-label">Web Developer<br>UI / UX Designer</p>
-        <h1 class="hero-name">Aryan Bains<br><em>builds for the long run.</em></h1>
-        <p class="hero-bio">
-          Backend-focused developer interested in architecture - how systems are structured, 
-          how decisions compound over time, and what it takes to keep a codebase reasonable 
-          at scale. Currently building toward freelance clients and junior roles.
-        </p>
-        <div class="hero-links">
-          <a href="https://github.com/AriaBains" target="_blank" rel="noopener">github &nearr;</a>
-          <a href="contact.html">get in touch  &nearr;</a>
-        </div>
-      </section>
+			<section class="hero fade-up">
+				<p class="hero-label">Web Developer<br>UI / UX Designer</p>
+				<h1 class="hero-name">Aryan Bains<br><em>builds for the long run.</em></h1>
+				<p class="hero-bio">
+					Backend-focused developer interested in architecture - how systems are structured,
+					how decisions compound over time, and what it takes to keep a codebase reasonable
+					at scale. Currently building toward freelance clients and junior roles.
+				</p>
+				<div class="hero-links">
+					<a href="https://github.com/AriaBains" target="_blank" rel="noopener">github &nearr;</a>
+					<a href="contact.html">get in touch &nearr;</a>
+				</div>
+			</section>
 
-      <section id="projects">
-        <p class="section-label fade-up fade-up-1">Selected work</p>
-        <div class="projects-grid" id="projects-grid">
-          <!-- injected by js -->
-        </div>
-      </section>
+			<section id="projects">
+				<p class="section-label fade-up fade-up-1">Featured Projects</p>
+				<div class="projects-grid">
+					<a href="project_pages/expense-tracker.html" class="project-card fade-up fade-up-1">
+						<div class="card-top">
+							<span class="card-title">Expense Tracker</span>
+							<span class="card-type">Full-Stack / UI /UX Design</span>
+						</div>
+						<div class="card-desc">A full-stack Expense Tracker built with Laravel and vanilla JS.</div>
+						<div class="card-tags">
+							<span class="tag">Laravel</span>
+							<span class="tag">PHP</span>
+							<span class="tag">Eloquent ORM</span>
+							<span class="tag">Rest API</span>
+							<span class="tag">Vanilla JS</span>
+							<span class="tag">Chart.js</span>
+							<span class="tag">MySQL</span>
+						</div>
+					</a>
+				</div>
+				<div class="all-projects-link">
+					<a href="projects.html" class="bordered-btn">See More</a>
+				</div>
+			</section>
 
-    </div>
-  </main>
+		</div>
+	</main>
 
-  <footer>
-    <div class="footer-inner">
-      <span class="footer-copy">&copy; <span id="currentYear"></span> Aryan Bains</span>
-      <span class="footer-about">web developer<br>ui / ux designer</span>
-    </div>
-  </footer>
+	<footer>
+		<div class="footer-inner">
+			<span class="footer-copy">&copy; <span id="currentYear"></span> Aryan Bains</span>
+			<span class="footer-about">web developer<br>ui / ux designer</span>
+		</div>
+	</footer>
 
-  <script src="js/index.js"></script>
-  <script src="js/projects.js"></script>
-  <script>
-    const grid = document.getElementById('projects-grid');
+	<script src="js/index.js"></script>
+	<script src="js/projects.js"></script>
+	<script>
+		const grid = document.getElementById('projects-grid');
 
-    PROJECTS.forEach((project, index) => {
-      const projectContainer = document.createElement('a');
-      projectContainer.href = `project.html?id=${project.id}`;
-      projectContainer.className = `project-card fade-up fade-up-${Math.min(index + 2, 4)}`;
+		PROJECTS.forEach((project, index) => {
+			const projectContainer = document.createElement('a');
+			projectContainer.href = `project.html?id=${project.id}`;
+			projectContainer.className = `project-card fade-up fade-up-${Math.min(index + 2, 4)}`;
 
-      projectContainer.innerHTML = `
+			projectContainer.innerHTML = `
         <div class="card-top">
           <span class="card-title">${project.title}</span>
           <span class="card-type">${project.type}</span>
@@ -74,9 +96,10 @@
         </div>
       `;
 
-      grid.appendChild(projectContainer);
-    });
-  </script>
+			grid.appendChild(projectContainer);
+		});
+	</script>
 
 </body>
+
 </html>

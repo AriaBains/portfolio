@@ -14,7 +14,6 @@ else {
     ROOT.dataset.theme = selectedTheme;
 }
 
-document.getElementById('currentYear').innerText = new Date().getFullYear();
 
 document.getElementById('themeBtn').addEventListener('click', e => {
     if (selectedTheme === 'light') {
@@ -30,3 +29,6 @@ function setTheme(theme) {
     ROOT.dataset.theme = theme;
     localStorage.setItem('aryan-portfolio-theme', theme);
 }
+
+// Dynamically set Copyright Year
+document.getElementById('currentYear').innerText = new Date().getFullYear();

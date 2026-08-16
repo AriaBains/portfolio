@@ -28,6 +28,7 @@
   --accent-dim: hsl(230, 40%, 30%);
   --tag-bg:     hsl(240, 10%, 11%);
   --tag-text:   hsl(240, 8%, 60%);
+  --btn-color:  hsl(240, 8%, 20%);
 }
 
 :root[data-theme="light"] {
@@ -43,6 +44,7 @@
   --accent-dim: hsl(230, 40%, 30%);
   --tag-bg:     hsl(240, 24%, 48%);
   --tag-text:   hsl(240, 10%, 95%);
+  --btn-color:  hsl(240, 8%, 90%);
 }
 
 html { scroll-behavior: smooth; }
@@ -74,6 +76,31 @@ a {
 }
 #themeBtn:hover {
   color: var(--text);
+}
+
+.bordered-btn {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text);
+  background-color: var(--btn-color);
+  border: 1px solid var(--text-muted);
+  padding: 6px 14px;
+  border-radius: var(--radius);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: color var(--transition-time) var(--transition-timing), border-color var(--transition-time) var(--transition-timing), background-color var(--transition-time) var(--transition-timing);
+}
+.bordered-btn:hover {
+  color: var(--text-dim);
+  border-color: var(--border);
+  background-color: transparent;
+}
+
+.page-heading {
+  font-weight: normal;
+  padding-block: 2rem;
+  text-align: start;
 }
 
 /* -- Layout -- */
@@ -214,7 +241,6 @@ nav {
   border: 1px solid var(--border-dim);
   border-radius: var(--radius-lg);
   overflow: hidden;
-  margin-bottom: 6rem;
 }
 
 .project-card {
@@ -281,6 +307,13 @@ nav {
   letter-spacing: 0.04em;
 }
 
+section#projects .all-projects-link {
+  padding-top: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 /* -- Project detail page -- */
 
 .project-detail {
@@ -341,19 +374,21 @@ nav {
 .detail-btn {
   font-family: var(--mono);
   font-size: 12px;
-  color: var(--text-dim);
-  border: 1px solid var(--border);
+  color: var(--text);
+  background-color: var(--btn-color);
+  border: 1px solid var(--text-muted);
   padding: 6px 14px;
   border-radius: var(--radius);
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  transition: color var(--transition-time) var(--transition-timing), border-color var(--transition-time) var(--transition-timing);
+  transition: color var(--transition-time) var(--transition-timing), border-color var(--transition-time) var(--transition-timing), background-color var(--transition-time) var(--transition-timing);
 }
 
 .detail-btn:hover {
-  color: var(--text);
-  border-color: var(--text-muted);
+  color: var(--text-dim);
+  border-color: var(--border);
+  background-color: transparent;
 }
 
 .detail-btn::after { content: '↗'; }
@@ -367,7 +402,8 @@ nav {
 .detail-section-heading {
   font-family: var(--mono);
   font-size: 12px;
-  color: var(--text-dim);
+  font-weight: bold;
+  color: var(--text);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   margin-bottom: 0.6rem;
@@ -378,6 +414,11 @@ nav {
   color: var(--text-muted);
   line-height: 1.75;
   max-width: 640px;
+
+  span {
+    display: block;
+    margin-bottom: 10px;
+  }
 }
 
 .detail-section-body-subheading {
@@ -460,6 +501,7 @@ nav {
 footer {
   border-top: 1px solid var(--border-dim);
   padding: 2rem 0;
+  margin-top: 5rem;
 }
 
 .footer-inner {

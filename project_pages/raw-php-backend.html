@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Raw PHP Backend - Aryan Bains</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+  <head>
+    <nav>
+      <div class="nav-inner">
+        <a href="../index.html"><span class="nav-logo"><span>./</span>AryanBains</span></a>
+        <ul class="nav-links">
+          <li><button id="themeBtn">Theme</button></li>
+          <li><a href="../projects.html">projects</a></li>
+          <li><a href="../contact.html">contact</a></li>
+        </ul>
+      </div>
+    </nav>
+  </head>
+
+  <main>
+    <div class="site-wrap">
+      <div class="project-detail">
+        <a class="detail-back fade-up" href="../projects.html">all work</a>
+        <div class="detail-meta fade-up fade-up-1">
+          <p class="detail-type">Full Stack / UI/UX Design</p>
+          <h1 class="detail-title">Full Stack Expense Tracker</h1>
+          <p class="detail-desc">A learning project about how Laravel works and to understand the patterns frameworks
+            like React hide behind abstactions.</p>
+          <div class="detail-tags">
+            <span class="tag">PHP</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">Token Auth</span>
+            <span class="tag">RBAC</span>
+            <span class="tag">Rest API</span>
+          </div>
+          <a class="detail-repo detail-btn" href="https://github.com/AriaBains/Skydash-Free" target="_blank"
+            rel="noopener">
+            View repo
+          </a>
+          <a class="detail-web detail-btn hidden" href="" target="_blank" rel="noopener">website</a>
+        </div>
+
+        <div class="detail-sections fade-up fade-up-2">
+          <section class="fade-up">
+            <p class="detail-section-heading">Auth & access control</p>
+            <p class="detail-section-body">Implemented a basic Role Based Access Control (RBAC), and auth checks on
+              every page. Users can only see and edit/delete their own info/data, and admins can edit/delete any user
+              and their own info/data.</p>
+          </section>
+          <section class="fade-up">
+            <p class="detail-section-heading">Key decisions</p>
+            <p class="detail-section-body">
+              <span>Chose to avoid ORMs to understand raw SQL joins and indexing. Password reset uses a one-time token
+                with a 15-minute expiry window, hashed on storage. Cart logic is handled server-side to prevent
+                client-side tampering. A custom utility library handles response formatting, validation, and pagination
+                uniformly across endpoints.</span>
+            </p>
+          </section>
+          <section class="fade-up">
+            <p class="detail-section-heading">What I would Improve.</p>
+            <p class="detail-section-body">I have learned much more since this project, these are the things I would
+              improve -
+              <br>
+              <span class="detail-section-body-subheading">Adding a router to the website</span>
+              This would create clean URLs and provide a single entry point to the website.<br>It would also provide
+              global auth checks instead of checking on every page.<br>Separating backend and frontend logic entirely
+              would improve development and maintainance.
+            </p>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span class="footer-copy">&copy; <span id="currentYear"></span> Aryan Bains</span>
+      <span class="footer-about">web developer<br>ui / ux designer</span>
+    </div>
+  </footer>
+
+  <script src="../js/index.js"></script>
+
+</body>
+
+</html>
